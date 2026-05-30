@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { useApp } from '../context/AppContext';
 import * as Icons from 'lucide-react';
 
@@ -185,10 +185,14 @@ export default function Leaderboards() {
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
               {[
-                { username: "sophia_runs", fullName: "Sophia Rodriguez", avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150", value: 1850, suffix: " XP" },
-                { username: "emily_glows", fullName: "Emily Chen", avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150", value: 1200, suffix: " XP" },
-                { username: db.user.username, fullName: db.user.fullName, avatar: db.user.avatar, value: 850, suffix: " XP", isUser: true },
-                { username: "stoic_coder", fullName: "Marcus Aurelius", avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150", value: 750, suffix: " XP" }
+                { 
+                  username: db.user.username,
+                  fullName: db.user.fullName,
+                  avatar: db.user.avatar,
+                  value: 850,
+                  suffix: " XP",
+                  isUser: true
+                }
               ].map((player, idx) => (
                 <div key={player.username} style={{
                   display: 'flex',
