@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { useApp } from '../context/AppContext';
 import * as Icons from 'lucide-react';
 
@@ -22,7 +22,6 @@ export default function Reports() {
     });
     return completed;
   };
-
   return (
     <div>
       <div className="view-header print-hide">
@@ -125,7 +124,7 @@ export default function Reports() {
 
           <div style={{ padding: '1.25rem', border: '1px solid var(--border)', borderRadius: '12px', textAlign: 'center' }}>
             <span style={{ display: 'block', fontSize: '0.75rem', color: 'var(--text-muted)', textTransform: 'uppercase', marginBottom: '0.5rem' }}>Active Streak</span>
-            <div style={{ fontSize: '1.8rem', fontWeight: 800, color: '#ff4500' }}>{db.user.streak} Days</div>
+            <div style={{ fontSize: '1.8rem', fontWeight: 800, color: '#ff4500' }}>{db.user.streak || 0} Days</div>
             <p style={{ fontSize: '0.7rem', color: 'var(--text-muted)', marginTop: '0.25rem' }}>Historical Longest: {db.user.longestStreak} days</p>
           </div>
 

@@ -1,108 +1,26 @@
 // lock in - LocalStorage Mock Database Engine
 
 export const INITIAL_USER = {
-  username: "aditi_locks_in",
-  fullName: "Aditi",
-  email: "aditi@lockin.app",
-  friendCode: "LCK-9832",
-  avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150",
-  xp: 1250,
-  level: "Focused", // Levels: Beginner, Consistent, Focused, Disciplined, Elite
-  streak: 8,
-  longestStreak: 15,
-  consistencyScore: 84, // percentage
-  privacyMode: "friends", // public, friends, private
+  id: null,
+  username: "",
+  fullName: "",
+  email: "",
+  friendCode: "",
+  avatar: "",
+  xp: 0,
+  level: "Beginner",
+  streak: 0,
+  longestStreak: 0,
+  consistencyScore: 0,
+  privacyMode: "friends",
   theme: "dark",
   notifications: true
 };
+export const generateFriendCode = () => {
+  return "LCK-" + Math.random().toString(36).substring(2, 6).toUpperCase();
+};
 
-export const INITIAL_HABITS = [
-  {
-    id: "habit-1",
-    name: "Coding lock in",
-    category: "Work",
-    icon: "Code",
-    frequency: "Daily",
-    reminder: "20:00",
-    notes: "Build the next-gen habit tracker app!",
-    history: {
-      "2026-05-29": "completed",
-      "2026-05-28": "completed",
-      "2026-05-27": "completed",
-      "2026-05-26": "completed",
-      "2026-05-25": "partial",
-      "2026-05-24": "completed"
-    }
-  },
-  {
-    id: "habit-2",
-    name: "Read 20 Pages",
-    category: "Mind",
-    icon: "Book",
-    frequency: "Daily",
-    reminder: "22:00",
-    notes: "Currently reading 'Atomic Habits'",
-    history: {
-      "2026-05-29": "completed",
-      "2026-05-28": "completed",
-      "2026-05-27": "missed",
-      "2026-05-26": "completed",
-      "2026-05-25": "completed",
-      "2026-05-24": "skipped"
-    }
-  },
-  {
-    id: "habit-3",
-    name: "Gym Workout",
-    category: "Health",
-    icon: "Dumbbell",
-    frequency: "Daily",
-    reminder: "07:00",
-    notes: "Push, Pull, Legs split",
-    history: {
-      "2026-05-29": "missed",
-      "2026-05-28": "completed",
-      "2026-05-27": "completed",
-      "2026-05-26": "completed",
-      "2026-05-25": "missed",
-      "2026-05-24": "completed"
-    }
-  },
-  {
-    id: "habit-4",
-    name: "Meditation",
-    category: "Mind",
-    icon: "Compass",
-    frequency: "Daily",
-    reminder: "08:30",
-    notes: "10 mins mindfulness breathing",
-    history: {
-      "2026-05-29": "completed",
-      "2026-05-28": "completed",
-      "2026-05-27": "completed",
-      "2026-05-26": "completed",
-      "2026-05-25": "completed",
-      "2026-05-24": "completed"
-    }
-  },
-  {
-    id: "habit-5",
-    name: "Drink 3L Water",
-    category: "Health",
-    icon: "Droplets",
-    frequency: "Daily",
-    reminder: "14:00",
-    notes: "Carry the smart bottle",
-    history: {
-      "2026-05-29": "completed",
-      "2026-05-28": "completed",
-      "2026-05-27": "partial",
-      "2026-05-26": "completed",
-      "2026-05-25": "completed",
-      "2026-05-24": "completed"
-    }
-  }
-];
+export const INITIAL_HABITS = [];
 
 // Friends list. Notice each friend has different habits they are working on!
 export const INITIAL_FRIENDS = [];
@@ -117,50 +35,42 @@ export const ACHIEVEMENT_BADGES = [
     name: "First Step",
     description: "Complete your first daily habit",
     icon: "⭐",
-    xpReward: 100,
-    unlocked: true,
-    unlockedDate: "2026-05-24"
+    xpReward: 100
   },
   {
     id: "7_day_streak",
     name: "Week of Fire",
     description: "Achieve a 7-day habit streak",
     icon: "🔥",
-    xpReward: 250,
-    unlocked: true,
-    unlockedDate: "2026-05-29"
+    xpReward: 250
   },
   {
     id: "30_day_streak",
     name: "Monthly Master",
     description: "Achieve a 30-day habit streak",
     icon: "👑",
-    xpReward: 1000,
-    unlocked: false
+    xpReward: 1000
   },
   {
     id: "consistency_master",
     name: "Lock In Champ",
     description: "Maintain a consistency score above 90%",
     icon: "🎯",
-    xpReward: 500,
-    unlocked: false
+    xpReward: 500
   },
   {
     id: "challenge_champion",
     name: "Arena Victor",
     description: "Win any peer or group challenge",
     icon: "🏆",
-    xpReward: 600,
-    unlocked: false
+    xpReward: 600
   },
   {
     id: "perfect_week",
     name: "Flawless Execution",
     description: "Complete 100% of habits for 7 consecutive days",
     icon: "💯",
-    xpReward: 400,
-    unlocked: false
+    xpReward: 400
   }
 ];
 

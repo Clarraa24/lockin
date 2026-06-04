@@ -1,4 +1,5 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
+import { supabase } from "./lib/supabase";
 import { AppProvider, useApp } from './context/AppContext';
 import Toast from './components/Toast';
 import Auth from './components/Auth';
@@ -16,8 +17,8 @@ import SettingsView from './components/SettingsView';
 import * as Icons from 'lucide-react';
 
 function AppShell() {
-  const { db, activeTab, setActiveTab, toasts } = useApp();
-  const [isAuthenticated, setIsAuthenticated] = useState(true);
+  const { db, activeTab, setActiveTab, toasts, syncAuthUser } = useApp();
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [showCreateHabitModal, setShowCreateHabitModal] = useState(false);
 
   // Sync theme on app launch
@@ -25,6 +26,37 @@ function AppShell() {
     const userTheme = db.user.theme || 'dark';
     document.documentElement.setAttribute('data-theme', userTheme);
   }, [db.user.theme]);
+
+  // Auth state sync
+  useEffect(() => {
+    const handleSync = (session) => {
+      if (session?.user) {
+        syncAuthUser({
+          id: session.user.id,
+          email: session.user.email,
+          username: session.user.user_metadata?.username,
+          fullName: session.user.user_metadata?.full_name,
+          avatar: session.user.user_metadata?.avatar_url
+        });
+      }
+    };
+
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      setIsAuthenticated(!!session);
+      handleSync(session);
+    });
+
+    const { data: listener } = supabase.auth.onAuthStateChange(
+      (_event, session) => {
+        setIsAuthenticated(!!session);
+        handleSync(session);
+      }
+    );
+
+    return () => {
+      listener.subscription.unsubscribe();
+    };
+  }, [syncAuthUser]);
 
   if (!isAuthenticated) {
     return <Auth onAuthSuccess={() => setIsAuthenticated(true)} />;
@@ -136,7 +168,10 @@ function AppShell() {
         {activeTab === 'reports' && <Reports />}
         
         {activeTab === 'settings' && (
-          <SettingsView onLogOut={() => setIsAuthenticated(false)} />
+          <SettingsView onLogOut={async () => {
+            await supabase.auth.signOut();
+            setIsAuthenticated(false);
+          }} />
         )}
       </main>
 

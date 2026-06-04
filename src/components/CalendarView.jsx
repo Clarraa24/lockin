@@ -251,7 +251,6 @@ export default function CalendarView() {
     });
 
     const completionRate = totalCells > 0 ? Math.round((complianceSum / totalCells) * 100) : 0;
-
     return {
       completionRate,
       perfectDaysCount,

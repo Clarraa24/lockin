@@ -1,5 +1,6 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
-import { loadDb, saveDb, MOODS, AI_INSIGHTS_POOL, MOTIVATIONAL_QUOTES } from '../db/mockDb';
+/* eslint-disable react-refresh/only-export-components */
+import { createContext, useContext, useState, useEffect } from 'react';
+import { loadDb, saveDb, MOTIVATIONAL_QUOTES } from '../db/mockDb';
 
 const AppContext = createContext();
 
@@ -7,21 +8,15 @@ export const useApp = () => useContext(AppContext);
 
 export const AppProvider = ({ children }) => {
   const [db, setDb] = useState(loadDb());
-  const [currentDate, setCurrentDate] = useState(new Date().toISOString().split('T')[0]);
+  const [currentDate] = useState(new Date().toISOString().split('T')[0]);
   const [toasts, setToasts] = useState([]);
   const [activeTab, setActiveTab] = useState('dashboard');
-  const [currentQuote, setCurrentQuote] = useState(MOTIVATIONAL_QUOTES[0]);
+  const [currentQuote] = useState(() => MOTIVATIONAL_QUOTES[Math.floor(Math.random() * MOTIVATIONAL_QUOTES.length)]);
 
   // Sync to local storage on database changes
   useEffect(() => {
     saveDb(db);
   }, [db]);
-
-  // Rotates motivational quotes daily/on launch
-  useEffect(() => {
-    const randomQuote = MOTIVATIONAL_QUOTES[Math.floor(Math.random() * MOTIVATIONAL_QUOTES.length)];
-    setCurrentQuote(randomQuote);
-  }, []);
 
   // Toast Helper
   const addToast = (message, type = 'info') => {
@@ -33,7 +28,7 @@ export const AppProvider = ({ children }) => {
   };
 
   // 1. Authentication Simulators
-  const login = (email, password) => {
+  const login = () => {
     // Simulated successful login
     addToast("Logged in successfully! 🔒", "success");
     return true;
@@ -61,6 +56,32 @@ export const AppProvider = ({ children }) => {
     addToast("Profile updated!", "success");
   };
 
+  const syncAuthUser = (authUser) => {
+    setDb(prev => {
+      if (
+        prev.user.id === authUser.id &&
+        prev.user.email === authUser.email &&
+        prev.user.username === authUser.username &&
+        prev.user.fullName === authUser.fullName &&
+        prev.user.avatar === authUser.avatar
+      ) {
+        return prev;
+      }
+      return {
+        ...prev,
+        user: {
+          ...prev.user,
+          id: authUser.id || prev.user.id,
+          email: authUser.email || prev.user.email,
+          username: authUser.username || prev.user.username || authUser.email?.split('@')[0] || "user",
+          fullName: authUser.fullName || prev.user.fullName || authUser.email?.split('@')[0] || "User",
+          avatar: authUser.avatar || prev.user.avatar || "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150",
+          friendCode: prev.user.friendCode || `LCK-${Math.floor(1000 + Math.random() * 9000)}`
+        }
+      };
+    });
+  };
+
   // Helper: compute streak, consistency score, and daily progress
   const getDailyProgress = (habitsList = db.habits) => {
     if (habitsList.length === 0) return 0;
@@ -85,8 +106,6 @@ export const AppProvider = ({ children }) => {
       }
     });
 
-    const sortedDates = Array.from(allDates).sort((a, b) => new Date(b) - new Date(a));
-    
     let currentStreak = 0;
     let longestStreak = db.user.longestStreak;
     let checkDate = new Date();
@@ -144,14 +163,15 @@ export const AppProvider = ({ children }) => {
   const earnXp = (amount) => {
     setDb(prev => {
       const newXp = prev.user.xp + amount;
-      let newLevel = prev.user.level;
-      
-      // Level Thresholds
-      if (newXp >= 3500) newLevel = "Elite";
-      else if (newXp >= 2000) newLevel = "Disciplined";
-      else if (newXp >= 1000) newLevel = "Focused";
-      else if (newXp >= 400) newLevel = "Consistent";
-      else newLevel = "Beginner";
+      const newLevel = newXp >= 3500
+        ? "Elite"
+        : newXp >= 2000
+          ? "Disciplined"
+          : newXp >= 1000
+            ? "Focused"
+            : newXp >= 400
+              ? "Consistent"
+              : "Beginner";
 
       if (newLevel !== prev.user.level) {
         addToast(`🎉 Level Up! You are now: ${newLevel}!`, "success");
@@ -300,31 +320,30 @@ export const AppProvider = ({ children }) => {
     if (!code) return;
     
     // Simulate finding a friend
-    const newFriend = {
-      id: `friend-${Date.now()}`,
-      fullName: `User ${code}`,
-      username: `locked_in_${code.toLowerCase().replace('-', '')}`,
-      friendCode: code,
-      avatar: `https://images.unsplash.com/photo-${1500000000000 + Math.floor(Math.random() * 999999)}?w=150`,
-      xp: 800,
-      level: "Consistent",
-      streak: 4,
-      longestStreak: 8,
-      consistencyScore: 72,
-      perfectDays: 3,
-      totalCompleted: 15,
-      weeklyCompletionRate: 75,
-      monthlyCompletionRate: 70,
-      xpEarnedThisMonth: 300,
-      badges: ["first_habit"],
-      privacyMode: "friends",
-      habits: [
-        { name: "Push Ups", completed: true, status: "completed" },
-        { name: "Drink Water", completed: false, status: "pending" }
-      ],
-      proof: null
-    };
-
+  const newFriend = {
+    id: `friend-${Date.now()}`,
+    fullName: `User ${code}`,
+    username: `locked_in_${code.toLowerCase().replace('-', '')}`,
+    friendCode: code,
+    avatar: `https://images.unsplash.com/photo-${1500000000000 + Math.floor(Math.random() * 999999)}?w=150`,
+    
+    xp: 0,
+    level: "Beginner",
+    
+    streak: 0,
+    longestStreak: 0,
+    consistencyScore: 0,
+    perfectDays: 0,
+    totalCompleted: 0,
+    weeklyCompletionRate: 0,
+    monthlyCompletionRate: 0,
+    xpEarnedThisMonth: 0,
+    
+    badges: [],
+    privacyMode: "friends",
+    habits: [],
+    proof: null
+  };
     setDb(prev => ({
       ...prev,
       friends: [...prev.friends, newFriend]
@@ -348,22 +367,19 @@ export const AppProvider = ({ children }) => {
         username: acceptedReq.username,
         friendCode: acceptedReq.friendCode,
         avatar: acceptedReq.avatar,
-        xp: 1100,
-        level: "Focused",
-        streak: 7,
-        longestStreak: 12,
-        consistencyScore: 82,
-        perfectDays: 6,
-        totalCompleted: 35,
-        weeklyCompletionRate: 85,
-        monthlyCompletionRate: 80,
-        xpEarnedThisMonth: 500,
-        badges: ["first_habit", "7_day_streak"],
+        xp: 0,
+        level: "Beginner",
+        streak: 0,
+        longestStreak: 0,
+        consistencyScore: 0,
+        perfectDays: 0,
+        totalCompleted: 0,
+        weeklyCompletionRate: 0,
+        monthlyCompletionRate: 0,
+        xpEarnedThisMonth: 0,
+        badges: [],
         privacyMode: "friends",
-        habits: [
-          { name: "Running", completed: false, status: "pending" },
-          { name: "LeetCode Prep", completed: true, status: "completed" }
-        ],
+        habits: [],
         proof: null
       };
 
@@ -570,6 +586,7 @@ export const AppProvider = ({ children }) => {
         login,
         signup,
         updateProfile,
+        syncAuthUser,
         toggleHabit,
         createHabit,
         deleteHabit,

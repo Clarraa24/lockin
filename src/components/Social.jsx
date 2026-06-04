@@ -252,7 +252,7 @@ export default function Social() {
           
           {/* Form Trigger Card */}
           <div className="glass-card" style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '2rem', cursor: 'pointer' }} onClick={() => setShowUploadModal(true)}>
-            <div style={{ width: '40px', height: '40px', borderRadius: '50%', background: 'var(--border)', display: 'flex', alignItems: 'center', justifyContext: 'center' }} className="sidebar-avatar">
+            <div style={{ width: '40px', height: '40px', borderRadius: '50%', background: 'var(--border)', display: 'flex', alignItems: 'center', justifyContent: 'center' }} className="sidebar-avatar">
               <img src={db.user.avatar} alt="user avatar" style={{ width: '100%', height: '100%', borderRadius: '50%', objectFit: 'cover' }} />
             </div>
             <div style={{ flexGrow: 1, background: 'rgba(255, 255, 255, 0.03)', padding: '0.75rem 1.25rem', borderRadius: 'var(--radius-full)', border: '1px solid var(--border)', color: 'var(--text-muted)', fontSize: '0.9rem' }}>

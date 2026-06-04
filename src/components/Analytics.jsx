@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { useApp } from '../context/AppContext';
 import { AI_INSIGHTS_POOL } from '../db/mockDb';
 import * as Icons from 'lucide-react';
@@ -25,11 +25,10 @@ export default function Analytics() {
     setTimeout(() => {
       let coachResponse = "You are doing great! Focus on sticking to your morning routine to build compounding habits.";
       const query = text.toLowerCase();
-
       if (query.includes('improve') || query.includes('consistency')) {
         coachResponse = `To improve your consistency (currently at ${db.user.consistencyScore}%), I recommend picking your lowest performing habit and moving it to early morning. Starting the day with a small win creates momentum!`;
       } else if (query.includes('analyze') || query.includes('growth') || query.includes('report')) {
-        coachResponse = `Analysis complete: You locked in an amazing ${db.user.streak}-day streak! Your most consistent habit is "Meditation" (100% compliance). Your primary growth area is "Gym Workout" which drops on Fridays. Try setting a reminder 1 hour earlier.`;
+        coachResponse = `Analysis complete: You locked in an amazing ${db.user.streak || 0}-day streak! Your most consistent habit is "Meditation" (100% compliance). Your primary growth area is "Gym Workout" which drops on Fridays. Try setting a reminder 1 hour earlier.`;
       } else if (query.includes('leetcode') || query.includes('code')) {
         coachResponse = "Your 'Coding' habit has improved. You are averaging 95% compliance in the Code & Coffee group. Keep pushing daily commits!";
       }
