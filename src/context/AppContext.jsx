@@ -1,5 +1,5 @@
 /* eslint-disable react-refresh/only-export-components */
-import { createContext, useContext, useState, useEffect } from 'react';
+import { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import { loadDb, saveDb, MOTIVATIONAL_QUOTES } from '../db/mockDb';
 
 const AppContext = createContext();
@@ -56,7 +56,7 @@ export const AppProvider = ({ children }) => {
     addToast("Profile updated!", "success");
   };
 
-  const syncAuthUser = (authUser) => {
+  const syncAuthUser = useCallback((authUser) => {
     setDb(prev => {
       if (
         prev.user.id === authUser.id &&
@@ -80,7 +80,7 @@ export const AppProvider = ({ children }) => {
         }
       };
     });
-  };
+  }, []);
 
   // Helper: compute streak, consistency score, and daily progress
   const getDailyProgress = (habitsList = db.habits) => {
